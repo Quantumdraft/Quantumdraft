@@ -1,20 +1,20 @@
 import { useState, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { 
-  ShieldCheck, 
-  Search, 
-  Download, 
-  Trash2, 
-  Eye, 
-  CheckCircle, 
-  Clock, 
-  XCircle, 
-  UserCheck, 
-  Users, 
-  TrendingUp, 
-  LogOut, 
-  Key, 
-  X, 
+import {
+  ShieldCheck,
+  Search,
+  Download,
+  Trash2,
+  Eye,
+  CheckCircle,
+  Clock,
+  XCircle,
+  UserCheck,
+  Users,
+  TrendingUp,
+  LogOut,
+  Key,
+  X,
   ExternalLink,
   RefreshCw,
   Filter,
@@ -26,11 +26,11 @@ import {
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { useToast } from "@/hooks/use-toast";
-import { 
-  getApplications, 
-  updateApplicationStatus, 
-  deleteApplication, 
-  exportApplicationsCSV, 
+import {
+  getApplications,
+  updateApplicationStatus,
+  deleteApplication,
+  exportApplicationsCSV,
   ApplicantRecord,
   getContactMessages,
   updateContactMessageStatus,
@@ -143,7 +143,7 @@ const AdminPage = () => {
 
       const cleanedTranscript = transcript.trim().toLowerCase().replace(/\s+/g, "");
       const cleanedPasscode = DEFAULT_PASSCODE.trim().toLowerCase().replace(/\s+/g, "");
-      
+
       const wordToNumber = (str: string) => {
         return str
           .replace(/one/g, "1")
@@ -157,7 +157,7 @@ const AdminPage = () => {
           .replace(/nine/g, "9")
           .replace(/zero/g, "0");
       };
-      
+
       const normalizedTranscript = wordToNumber(cleanedTranscript);
       const normalizedPasscode = wordToNumber(cleanedPasscode);
 
@@ -332,11 +332,11 @@ const AdminPage = () => {
 
   // Filter Logic for Applications
   const filteredApps = applications.filter((app) => {
-    const matchesSearch = 
+    const matchesSearch =
       app.fullName.toLowerCase().includes(searchTerm.toLowerCase()) ||
       app.email.toLowerCase().includes(searchTerm.toLowerCase()) ||
       app.phone.includes(searchTerm);
-    
+
     const matchesStatus = selectedStatus === "All" || app.status === selectedStatus;
     const matchesTrack = selectedTrack === "All" || app.trackId === selectedTrack;
 
@@ -345,12 +345,12 @@ const AdminPage = () => {
 
   // Filter Logic for Contacts
   const filteredContacts = contacts.filter((con) => {
-    const matchesSearch = 
+    const matchesSearch =
       con.fullName.toLowerCase().includes(searchTerm.toLowerCase()) ||
       con.email.toLowerCase().includes(searchTerm.toLowerCase()) ||
       con.subject.toLowerCase().includes(searchTerm.toLowerCase()) ||
       con.message.toLowerCase().includes(searchTerm.toLowerCase());
-    
+
     const matchesStatus = selectedStatus === "All" || con.status === selectedStatus;
 
     return matchesSearch && matchesStatus;
@@ -385,7 +385,7 @@ const AdminPage = () => {
             className="w-full max-w-md bg-[#090a0f] border border-white/10 rounded-3xl p-8 shadow-2xl backdrop-blur-xl text-center relative overflow-hidden"
           >
             <div className="absolute top-0 right-0 w-40 h-40 bg-blue-600/10 blur-3xl pointer-events-none rounded-full" />
-            
+
             <div className="w-16 h-16 rounded-2xl bg-blue-500/10 border border-blue-500/20 flex items-center justify-center text-blue-400 mx-auto mb-6">
               <ShieldCheck className="w-8 h-8" />
             </div>
@@ -422,11 +422,10 @@ const AdminPage = () => {
                       type="button"
                       onClick={startVoiceRecognition}
                       disabled={isListening}
-                      className={`absolute right-3 p-2 rounded-lg transition-all ${
-                        isListening 
-                          ? "bg-blue-600 text-white animate-pulse" 
+                      className={`absolute right-3 p-2 rounded-lg transition-all ${isListening
+                          ? "bg-blue-600 text-white animate-pulse"
                           : "text-white/40 hover:text-white hover:bg-white/5"
-                      }`}
+                        }`}
                       title="Login with Voice Command"
                     >
                       {isListening ? (
@@ -468,7 +467,7 @@ const AdminPage = () => {
 
   return (
     <div className="min-h-screen bg-[#050505] text-white selection:bg-blue-600/30 selection:text-white pt-28 font-sans">
-      
+
       {/* Top Admin Bar */}
       <div className="bg-[#08090d] border-b border-white/[0.06] py-6 px-6">
         <div className="container-custom flex flex-col md:flex-row md:items-center justify-between gap-4">
@@ -514,7 +513,7 @@ const AdminPage = () => {
       </div>
 
       <div className="container-custom py-10 px-6">
-        
+
         {/* Navigation Tabs */}
         <div className="flex border-b border-white/[0.06] mb-8 gap-6 text-sm font-semibold">
           <button
@@ -523,9 +522,8 @@ const AdminPage = () => {
               setSelectedStatus("All");
               setSelectedTrack("All");
             }}
-            className={`pb-4 relative transition-colors ${
-              activeTab === "applications" ? "text-blue-400 font-bold" : "text-white/50 hover:text-white"
-            }`}
+            className={`pb-4 relative transition-colors ${activeTab === "applications" ? "text-blue-400 font-bold" : "text-white/50 hover:text-white"
+              }`}
           >
             <span className="flex items-center gap-1.5"><GraduationCap size={16} /> Internship Applications ({applications.length})</span>
             {activeTab === "applications" && (
@@ -540,9 +538,8 @@ const AdminPage = () => {
               setActiveTab("contacts");
               setSelectedStatus("All");
             }}
-            className={`pb-4 relative transition-colors ${
-              activeTab === "contacts" ? "text-blue-400 font-bold" : "text-white/50 hover:text-white"
-            }`}
+            className={`pb-4 relative transition-colors ${activeTab === "contacts" ? "text-blue-400 font-bold" : "text-white/50 hover:text-white"
+              }`}
           >
             <span className="flex items-center gap-1.5"><MessageSquare size={16} /> Contact Transmissions ({contacts.length})</span>
             {activeTab === "contacts" && (
@@ -637,7 +634,7 @@ const AdminPage = () => {
                 <span className="text-3xl font-extrabold text-emerald-400 font-mono">{repliedContacts}</span>
               </div>
               <div className="w-12 h-12 rounded-xl bg-emerald-500/10 border border-emerald-500/20 flex items-center justify-center text-emerald-400">
-                <CheckCircle size={22} />
+                <CheckCircle size={21} />
               </div>
             </div>
           </div>
@@ -645,7 +642,7 @@ const AdminPage = () => {
 
         {/* Filter Controls Bar */}
         <div className="p-6 rounded-2xl bg-white/[0.015] border border-white/[0.06] backdrop-blur-xl mb-8 flex flex-col lg:flex-row items-center justify-between gap-4">
-          
+
           {/* Search Box */}
           <div className="relative w-full lg:w-96">
             <Search className="absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-white/40" />
@@ -683,16 +680,15 @@ const AdminPage = () => {
 
             {/* Status Tabs */}
             <div className="flex p-1 rounded-xl bg-white/5 border border-white/10 text-xs">
-              {(activeTab === "applications" 
-                ? ["All", "Pending", "Reviewed", "Accepted", "Rejected"] 
+              {(activeTab === "applications"
+                ? ["All", "Pending", "Reviewed", "Accepted", "Rejected"]
                 : ["All", "Unread", "Read", "Replied"]
               ).map((st) => (
                 <button
                   key={st}
                   onClick={() => setSelectedStatus(st)}
-                  className={`px-3 py-1 rounded-lg font-medium transition-colors ${
-                    selectedStatus === st ? "bg-blue-600 text-white" : "text-white/60 hover:text-white"
-                  }`}
+                  className={`px-3 py-1 rounded-lg font-medium transition-colors ${selectedStatus === st ? "bg-blue-600 text-white" : "text-white/60 hover:text-white"
+                    }`}
                 >
                   {st}
                 </button>
@@ -726,7 +722,7 @@ const AdminPage = () => {
                   ) : (
                     filteredApps.map((app) => (
                       <tr key={app.id} className="hover:bg-white/[0.02] transition-colors">
-                        
+
                         {/* Candidate Name & Contact */}
                         <td className="py-4 px-6">
                           <div className="font-bold text-white text-sm">{app.fullName}</div>
@@ -751,12 +747,11 @@ const AdminPage = () => {
 
                         {/* Status */}
                         <td className="py-4 px-6">
-                          <span className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[10px] font-bold uppercase font-mono tracking-wider border ${
-                            app.status === "Pending" ? "bg-amber-500/10 text-amber-400 border-amber-500/20" :
-                            app.status === "Accepted" ? "bg-emerald-500/10 text-emerald-400 border-emerald-500/20" :
-                            app.status === "Reviewed" ? "bg-blue-500/10 text-blue-400 border-blue-500/20" :
-                            "bg-red-500/10 text-red-400 border-red-500/20"
-                          }`}>
+                          <span className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[10px] font-bold uppercase font-mono tracking-wider border ${app.status === "Pending" ? "bg-amber-500/10 text-amber-400 border-amber-500/20" :
+                              app.status === "Accepted" ? "bg-emerald-500/10 text-emerald-400 border-emerald-500/20" :
+                                app.status === "Reviewed" ? "bg-blue-500/10 text-blue-400 border-blue-500/20" :
+                                  "bg-red-500/10 text-red-400 border-red-500/20"
+                            }`}>
                             {app.status === "Pending" && <Clock size={10} />}
                             {app.status === "Accepted" && <CheckCircle size={10} />}
                             {app.status === "Reviewed" && <UserCheck size={10} />}
@@ -827,7 +822,7 @@ const AdminPage = () => {
                   ) : (
                     filteredContacts.map((con) => (
                       <tr key={con.id} className="hover:bg-white/[0.02] transition-colors">
-                        
+
                         {/* Sender details */}
                         <td className="py-4 px-6">
                           <div className="font-bold text-white text-sm">{con.fullName}</div>
@@ -851,11 +846,10 @@ const AdminPage = () => {
 
                         {/* Status */}
                         <td className="py-4 px-6">
-                          <span className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[10px] font-bold uppercase font-mono tracking-wider border ${
-                            con.status === "Unread" ? "bg-red-500/10 text-red-400 border-red-500/20" :
-                            con.status === "Read" ? "bg-amber-500/10 text-amber-400 border-amber-500/20" :
-                            "bg-emerald-500/10 text-emerald-400 border-emerald-500/20"
-                          }`}>
+                          <span className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[10px] font-bold uppercase font-mono tracking-wider border ${con.status === "Unread" ? "bg-red-500/10 text-red-400 border-red-500/20" :
+                              con.status === "Read" ? "bg-amber-500/10 text-amber-400 border-amber-500/20" :
+                                "bg-emerald-500/10 text-emerald-400 border-emerald-500/20"
+                            }`}>
                             {con.status === "Unread" && <Clock size={10} />}
                             {con.status === "Read" && <Eye size={10} />}
                             {con.status === "Replied" && <CheckCircle size={10} />}
@@ -966,9 +960,9 @@ const AdminPage = () => {
                 {viewingApp.portfolioUrl && (
                   <div>
                     <span className="text-xs text-white/40 block font-mono mb-1">Portfolio / LinkedIn / GitHub</span>
-                    <a 
-                      href={viewingApp.portfolioUrl} 
-                      target="_blank" 
+                    <a
+                      href={viewingApp.portfolioUrl}
+                      target="_blank"
                       rel="noopener noreferrer"
                       className="inline-flex items-center gap-1.5 text-blue-400 font-medium hover:underline text-xs"
                     >
