@@ -634,7 +634,7 @@ const AdminPage = () => {
                 <span className="text-3xl font-extrabold text-emerald-400 font-mono">{repliedContacts}</span>
               </div>
               <div className="w-12 h-12 rounded-xl bg-emerald-500/10 border border-emerald-500/20 flex items-center justify-center text-emerald-400">
-                <CheckCircle size={21} />
+                <CheckCircle size={22} />
               </div>
             </div>
           </div>
